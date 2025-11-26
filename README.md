@@ -10,8 +10,8 @@ npm run dev
 ```
 
 ## Personnalisation
-- Remplacez `public/profile.jpg` par votre photo (carrée de préférence).
-- (Optionnel) Ajoutez votre CV en `public/cv.pdf` pour activer le bouton de téléchargement.
+- Remplacez `public/Profile.jpeg` par votre photo (carrée de préférence).
+- Le CV est disponible en `public/cv_Mohamed.png` pour le téléchargement.
 - Mettez à jour le lien LinkedIn dans `src/data/profile.js`.
 
 ## Build
@@ -20,4 +20,6 @@ npm run dev
 npm run build
 ```
 
-# Portfolio_Mohamed
+## Déploiement
+
+Consultez le fichier `DEPLOY.md` pour les instructions de déploiement gratuit sur Vercel, Netlify ou GitHub Pages.
