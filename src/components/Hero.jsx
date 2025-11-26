@@ -86,10 +86,10 @@ export default function Hero() {
               <img src="/Profile.jpeg" alt="Portrait de Mohamed EL HAJJAJI" className="h-full w-full object-cover" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
             </div>
-            <div className="absolute -bottom-10 right-6 w-44 rounded-3xl border border-blue-200/40 bg-white/90 p-4 text-xs font-medium text-slate-700 shadow-2xl shadow-blue-500/20 dark:border-sky-400/30 dark:bg-slate-900/70 dark:text-slate-100">
-              <p className="text-[11px] uppercase tracking-widest text-blue-500 dark:text-sky-300">Focus 2025</p>
-              <p className="mt-1 text-sm font-semibold">Expérience client augmentée</p>
-              <p className="mt-1 text-xs text-slate-500 dark:text-slate-300">Retail · CRM · Produits digitaux</p>
+            <div className="absolute -bottom-8 right-4 w-48 rounded-3xl border-2 border-blue-300/50 bg-gradient-to-br from-white/95 to-blue-50/90 p-4 text-xs font-medium text-slate-700 shadow-2xl shadow-blue-500/30 backdrop-blur-sm dark:border-sky-400/50 dark:from-slate-900/95 dark:to-slate-800/90 dark:text-slate-100 z-10">
+              <p className="text-[10px] uppercase tracking-[0.15em] font-bold text-blue-600 dark:text-sky-400 mb-1.5">Focus 2025</p>
+              <p className="mt-1.5 text-sm font-bold leading-tight text-slate-900 dark:text-white">Expérience client augmentée</p>
+              <p className="mt-2 text-[10px] leading-relaxed text-slate-600 dark:text-slate-300 font-medium">Retail · CRM · Produits digitaux</p>
             </div>
           </div>
         </motion.div>

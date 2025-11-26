@@ -1,8 +1,25 @@
+import { useState, useEffect } from "react";
 import { personal } from "../data/profile";
-import { FiMail, FiPhone, FiMapPin, FiLinkedin } from "react-icons/fi";
-import { downloadCVAsPDF } from "../utils/downloadCV";
+import { FiMail, FiPhone, FiMapPin, FiLinkedin, FiLoader } from "react-icons/fi";
+import { downloadCVAsPDF, setLoadingCallback } from "../utils/downloadCV";
 
 export default function Contact() {
+  const [isLoading, setIsLoading] = useState(false);
+
+  // Configurer le callback de chargement
+  useEffect(() => {
+    setLoadingCallback(setIsLoading);
+  }, []);
+
+  const handleDownload = async () => {
+    setIsLoading(true);
+    try {
+      await downloadCVAsPDF();
+    } finally {
+      // Le callback sera appelé par downloadCVAsPDF
+    }
+  };
+
   return (
     <section id="contact" className="container-section py-20">
       <h2 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Contact</h2>
@@ -33,10 +50,18 @@ export default function Contact() {
           </ul>
           <button 
             id="cv"
-            className="btn-primary mt-6 inline-flex" 
-            onClick={downloadCVAsPDF}
+            className="btn-primary mt-6 inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed" 
+            onClick={handleDownload}
+            disabled={isLoading}
           >
-            Télécharger le CV
+            {isLoading ? (
+              <>
+                <FiLoader className="animate-spin" />
+                Génération du PDF...
+              </>
+            ) : (
+              "Télécharger le CV"
+            )}
           </button>
         </div>
         <div className="surface-card px-6 py-8">

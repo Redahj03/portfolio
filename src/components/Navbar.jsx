@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { FiMenu, FiX, FiDownload } from "react-icons/fi";
-import { downloadCVAsPDF } from "../utils/downloadCV";
+import { FiMenu, FiX, FiDownload, FiLoader } from "react-icons/fi";
+import { downloadCVAsPDF, setLoadingCallback } from "../utils/downloadCV";
 
 const links = [
   { href: "#accueil", label: "Accueil" },
@@ -13,11 +13,23 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [isLoadingCV, setIsLoadingCV] = useState(false);
 
   useEffect(() => {
     // Forcer le mode sombre
     document.documentElement.classList.add('dark');
+    // Configurer le callback de chargement
+    setLoadingCallback(setIsLoadingCV);
   }, []);
+
+  const handleDownload = async () => {
+    setIsLoadingCV(true);
+    try {
+      await downloadCVAsPDF();
+    } finally {
+      // Le callback sera appelé par downloadCVAsPDF
+    }
+  };
 
   return (
     <header
@@ -41,10 +53,18 @@ export default function Navbar() {
             </a>
           ))}
           <button 
-            className="btn-primary text-sm"
-            onClick={downloadCVAsPDF}
+            className="btn-primary text-sm inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={handleDownload}
+            disabled={isLoadingCV}
           >
-            Télécharger CV
+            {isLoadingCV ? (
+              <>
+                <FiLoader className="animate-spin" />
+                Génération...
+              </>
+            ) : (
+              "Télécharger CV"
+            )}
           </button>
         </div>
         <button
@@ -67,10 +87,20 @@ export default function Navbar() {
               </a>
             ))}
             <button 
-              className="btn-primary w-full justify-center text-sm"
-              onClick={downloadCVAsPDF}
+              className="btn-primary w-full justify-center text-sm inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              onClick={handleDownload}
+              disabled={isLoadingCV}
             >
-              <FiDownload /> CV
+              {isLoadingCV ? (
+                <>
+                  <FiLoader className="animate-spin" />
+                  Génération...
+                </>
+              ) : (
+                <>
+                  <FiDownload /> CV
+                </>
+              )}
             </button>
           </div>
         </div>
