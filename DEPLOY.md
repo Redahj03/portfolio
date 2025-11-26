@@ -17,6 +17,8 @@
    - Créez un compte gratuit
 
 2. **Mettre votre code sur GitHub**
+
+
    ```bash
    # Dans le terminal, à la racine de votre projet
    git init
