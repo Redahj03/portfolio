@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Styles globaux optionnels */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.12), transparent 50%),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 35%, #f8fafc 100%);
+}
+
+html.dark body {
+  background:
+    radial-gradient(circle at 10% 15%, rgba(59, 130, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 82% 10%, rgba(236, 72, 153, 0.17), transparent 55%),
+    linear-gradient(180deg, #020617 0%, #0f172a 50%, #020617 100%);
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-500 px-5 py-3 text-sm font-medium text-white shadow-[0_12px_40px_-18px_rgba(37,99,235,0.9)] transition duration-300 hover:scale-[1.02] hover:shadow-[0_18px_50px_-20px_rgba(99,102,241,0.95)] active:scale-[0.97];
+}
+
+.container-section {
+  @apply mx-auto max-w-6xl px-4 md:px-8;
+}
+
+.surface-card {
+  @apply relative overflow-hidden rounded-3xl border border-slate-200/60 bg-white/80 p-8 shadow-[0_30px_80px_-50px_rgba(15,23,42,0.65)] backdrop-blur-sm transition duration-500 hover:-translate-y-1 hover:shadow-[0_38px_120px_-70px_rgba(37,99,235,0.75)];
+}
+
+.surface-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.35), rgba(236, 72, 153, 0.25), rgba(20, 184, 166, 0.25));
+  opacity: 0.6;
+  z-index: 0;
+}
+
+.surface-card::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  z-index: 0;
+}
+
+html.dark .surface-card {
+  @apply border-white/10 bg-white/5 shadow-[0_30px_90px_-60px_rgba(96,165,250,0.55)] hover:shadow-[0_36px_120px_-70px_rgba(56,189,248,0.75)];
+}
+
+html.dark .surface-card::before {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(3, 105, 161, 0.25), rgba(236, 72, 153, 0.35));
+  opacity: 0.75;
+}
+
+html.dark .surface-card::after {
+  background: rgba(15, 23, 42, 0.75);
+}
+
+.surface-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tech-pill {
+  @apply inline-flex items-center gap-2 rounded-full border border-slate-200/60 bg-white/70 px-3 py-1 text-sm font-medium text-slate-700 shadow-sm shadow-slate-900/5 transition hover:border-blue-300 hover:text-blue-600;
+}
+
+html.dark .tech-pill {
+  @apply border-white/10 bg-white/10 text-slate-200 hover:border-sky-400/60 hover:text-sky-200;
+}
+
+.contact-field {
+  @apply rounded-2xl border border-slate-200/50 bg-white/90 p-4 text-sm text-slate-700 outline-none ring-blue-500/30 transition focus:ring-2 dark:border-white/10 dark:bg-white/5 dark:text-slate-200;
+}
